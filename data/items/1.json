@@ -1,0 +1,19 @@
+{
+  "id": "1",
+  "name_zh": "为什么天空是蓝色的",
+  "name_en": "Why the sky is blue",
+  "icon": "🌤️",
+  "category_zh": "科普",
+  "category_en": "Science",
+  "tags": [
+    "science"
+  ],
+  "date": "2026-11-20",
+  "featured": true,
+  "summary_zh": "瑞利散射",
+  "summary_en": "Rayleigh scattering",
+  "description_zh": "天空之所以是蓝色，是因为阳光进入大气层后，短波长的蓝光比长波长的红光更容易被空气分子散射——这叫瑞利散射。\n傍晚太阳斜射，光线要穿过更厚的大气，蓝光几乎被散射干净，留下红橙色的长波，于是有了晚霞。",
+  "description_en": "Sunlight entering the atmosphere is scattered by air molecules; short blue wavelengths scatter far more than long red ones (Rayleigh scattering). At sunset the light travels through more air, blue is scattered away and the long red-orange wavelengths remain.",
+  "duration": "12:30",
+  "link": "https://www.youtube.com/@LeleleScience"
+}

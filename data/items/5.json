@@ -1,0 +1,19 @@
+{
+  "id": "5",
+  "name_zh": "三秒看懂彩虹",
+  "name_en": "Rainbows in three seconds",
+  "icon": "🌈",
+  "category_zh": "短视频",
+  "category_en": "Shorts",
+  "tags": [
+    "shorts"
+  ],
+  "date": "2026-11-02",
+  "featured": false,
+  "summary_zh": "",
+  "summary_en": "",
+  "description_zh": "阳光在水滴里折射、反射、再折射，不同颜色偏折角度不同，于是被拆成七色。",
+  "description_en": "Sunlight refracts, reflects and refracts again inside a droplet; each colour bends by a different angle, splitting into a rainbow.",
+  "duration": "0:45",
+  "link": "https://www.youtube.com/@LeleleScience"
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh" data-title-zh="{{SITE_NAME_ZH}} · 全部内容" data-title-en="{{SITE_NAME_EN}} · All">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{SITE_NAME_ZH}} 内容列表">
+<title>{{SITE_NAME_ZH}} · 全部内容</title>
+<script src="../core/theme-init.js"></script>
+<link rel="stylesheet" href="../core/tokens.css">
+<link rel="stylesheet" href="../themes/sky.css">
+<link rel="stylesheet" href="../core/base.css">
+<link rel="stylesheet" href="../core/nav.css">
+<style>
+/* ---------- 列表页 ---------- */
+.list-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 18px 0 6px; }
+.list-head h1 { font-size: 1.4rem; font-weight: 850; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--gap); }
+.vcard { overflow: hidden; display: flex; flex-direction: column; }
+.vcard__cover { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: linear-gradient(135deg, var(--primary), #111827); }
+.vcard h3 { font-size: .96rem; margin-bottom: 4px; }
+.vcard__meta { display: flex; gap: 8px; font-size: .74rem; color: var(--text-muted); margin-top: 6px; }
+.tagline { font-size: .76rem; color: var(--text-muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="wrap">
+    <div class="top-bar-row">
+      <a class="brand" href="index.html">
+        <span class="brand__logo" style="display:flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;font-weight:800;font-size:1.1rem">了</span>
+        <span class="brand__text">
+          <span class="brand__name"><span class="zh-inline">{{SITE_NAME_ZH}}</span><span class="en-inline">{{SITE_NAME_EN}}</span></span>
+          <span class="brand__sub"><span class="zh-inline">{{SITE_SUB_ZH}}</span><span class="en-inline">{{SITE_SUB_EN}}</span></span>
+        </span>
+      </a>
+      <span class="spacer"></span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang-btn="zh" type="button">中文</button>
+        <button class="lang-btn" data-lang-btn="en" type="button">English</button>
+      </div>
+      <div class="nav-actions">
+        <a class="pill" href="docs.html"><span class="zh-inline">📖 文档</span><span class="en-inline">📖 Docs</span></a>
+        <a class="pill" href="about.html"><span class="zh-inline">ℹ️ 关于</span><span class="en-inline">ℹ️ About</span></a>
+        <a class="pill" href="submit.html"><span class="zh-inline">✉️ 投稿</span><span class="en-inline">✉️ Submit</span></a>
+      </div>
+    </div>
+    <div class="top-bar-row">
+      <div class="cat-row" id="catRow"></div>
+    </div>
+    <div class="top-bar-row">
+      <label class="search" style="flex:1 1 260px;max-width:none">
+        <input class="input" id="lgSearch" type="search" placeholder="搜索标题 / 标签…">
+      </label>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="list-head">
+  <h1><span class="zh-inline">全部内容</span><span class="en-inline">All content</span></h1>
+  <span class="tagline" id="count"></span>
+</div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid">
+  <div class="card skeleton" style="height:210px"></div>
+  <div class="card skeleton" style="height:210px"></div>
+  <div class="card skeleton" style="height:210px"></div>
+</div>
+<div class="empty" id="empty" hidden>
+  <div><span class="zh-inline">没有匹配的内容，换个词或分类试试。</span><span class="en-inline">Nothing matched — try another keyword or category.</span></div>
+</div>
+<script src="../core/config.js"></script>
+<script src="../core/i18n.js"></script>
+<script src="../core/nav.js"></script>
+<script src="../core/footer.js"></script>
+<script src="../core/data.js"></script>
+<script>
+
+(function () {
+  var state = { cat: 'all', q: '' };
+  var grid = document.getElementById('grid');
+  var empty = document.getElementById('empty');
+  var filters = document.getElementById('filters');
+  var count = document.getElementById('count');
+  var all = [];
+
+  function langIs(en) { return window.LG.lang === 'en'; }
+
+  function renderFilters() {
+    var site = window.LG_SITE || {};
+    var cats = site.categories || [{ zh: '全部', en: 'All', key: 'all' }];
+    filters.innerHTML = '';
+    cats.forEach(function (c) {
+      var b = document.createElement('button');
+      b.className = 'chip';
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.cat === c.key));
+      b.innerHTML = '<span class="zh-inline">' + c.zh + '</span><span class="en-inline">' + c.en + '</span>';
+      b.addEventListener('click', function () { state.cat = c.key; renderFilters(); render(); });
+      filters.appendChild(b);
+    });
+  }
+
+  function match(it) {
+    if (state.cat !== 'all') {
+      var tags = (it.tags || []).concat(it.cats || []);
+      if (state.cat === 'featured' && !it.featured) return false;
+      else if (state.cat !== 'featured' && tags.indexOf(state.cat) === -1) return false;
+    }
+    if (!state.q) return true;
+    var q = state.q.toLowerCase();
+    return [it.name_zh, it.name_en, it.summary_zh, it.summary_en, it.category_zh, it.category_en]
+      .join(' ').toLowerCase().indexOf(q) !== -1;
+  }
+
+  function card(it) {
+    var en = langIs();
+    var name = en ? (it.name_en || it.name_zh) : (it.name_zh || it.name_en);
+    var cat = en ? (it.category_en || '') : (it.category_zh || '');
+    var a = document.createElement('a');
+    a.className = 'card vcard';
+    a.href = 'detail.html?id=' + encodeURIComponent(it.id) + '&lang=' + window.LG.lang;
+    a.innerHTML =
+      '<div class="vcard__cover">' + (it.icon || '🎬') + '</div>' +
+      '<div class="card__body"><h3>' + name + '</h3>' +
+      '<div class="vcard__meta"><span>' + cat + '</span><span>·</span><span>' + (it.date || '') + '</span></div>' +
+      '</div>';
+    return a;
+  }
+
+  function render() {
+    var rows = all.filter(match);
+    grid.innerHTML = '';
+    rows.forEach(function (it) { grid.appendChild(card(it)); });
+    empty.hidden = rows.length > 0;
+    count.textContent = langIs() ? rows.length + ' items' : rows.length + ' 条';
+  }
+
+  var input = document.getElementById('lgSearch');
+  input.addEventListener('input', function () { state.q = input.value.trim(); render(); });
+
+  window.LG.data.list().then(function (list) {
+    all = list;
+    renderFilters();
+    render();
+  }).catch(function () {
+    grid.innerHTML = '';
+    empty.hidden = false;
+    empty.innerHTML = '<div><span class="zh-inline">数据加载失败：检查 data/content.json 是否存在。</span><span class="en-inline">Failed to load data/content.json</span></div>';
+  });
+  window.addEventListener('langChanged', function () { renderFilters(); render(); });
+})();
+
+</script>
+</body>
+</html>

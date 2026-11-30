@@ -1,0 +1,49 @@
+/* ============================================================
+   themes/sky.css —— 星空蓝紫（深色、发光、适合频道/作品集首页）
+   用法：页面里在 tokens.css 之后引用本文件即可，覆盖同名变量。
+   注意：深色主题下卡片是“半透明白”，文字仍按浅色写，
+        要更彻底地做暗色卡片请改 --card-bg / --text-main。
+   ============================================================ */
+:root {
+    --primary: #7c6cf6;
+    --primary-hover: #6a58f0;
+    --primary-soft: rgba(124, 108, 246, .16);
+    --accent: #38bdf8;
+
+    --text-main: #101a3a;
+    --text-muted: #5b6688;
+    --text-inverse: #ffffff;
+
+    --bg: #eef3ff;
+    --bg-gradient:
+        radial-gradient(1100px 520px at 12% -8%, rgba(124, 108, 246, .26), transparent 60%),
+        radial-gradient(900px 460px at 88% 4%, rgba(56, 189, 248, .22), transparent 62%),
+        linear-gradient(180deg, #e7edff 0%, #dbe6ff 40%, #eef3ff 100%);
+    --card-bg: rgba(255, 255, 255, .82);
+    --card-border: rgba(124, 108, 246, .20);
+    --card-shadow: 0 6px 20px rgba(60, 70, 150, .10);
+    --card-shadow-hover: 0 16px 36px rgba(60, 70, 150, .18);
+    --modal-bg: rgba(248, 250, 255, .96);
+
+    --radius-card: 20px;
+    --blur-card: 12px;
+}
+
+/* 星空首屏：hero 区一颗颗星点（不要用在需要精准阅读的区域） */
+.sky-hero {
+    position: relative;
+    overflow: hidden;
+}
+.sky-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1.6px 1.6px at 12% 22%, rgba(255, 255, 255, .85), transparent 60%),
+        radial-gradient(1.2px 1.2px at 68% 12%, rgba(255, 255, 255, .75), transparent 60%),
+        radial-gradient(2px 2px at 84% 62%, rgba(255, 255, 255, .7), transparent 60%),
+        radial-gradient(1.4px 1.4px at 34% 78%, rgba(255, 255, 255, .6), transparent 60%);
+    background-size: 100% 100%;
+    opacity: .9;
+}

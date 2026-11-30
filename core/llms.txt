@@ -1,0 +1,8 @@
+# {{SITE_NAME_ZH}} ({{SITE_NAME_EN}})
+
+> Static content site built on lelele-website-templates. Data: data/content.json (index) + data/items/<id>.json (detail).
+
+## Pages
+- /index.html — home
+- /list.html — all content
+- /detail.html?id=<id> — item detail

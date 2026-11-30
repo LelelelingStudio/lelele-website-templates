@@ -1,0 +1,40 @@
+/* ============================================================
+   themes/paper.css —— 米黄纸感（暖、低饱和、适合阅读/文档站）
+   用法：页面里在 tokens.css 之后引用本文件即可，覆盖同名变量。
+   不要改 base.css；想微调就改这里的变量。
+   ============================================================ */
+:root {
+    --primary: #b45309;
+    --primary-hover: #92400e;
+    --primary-soft: rgba(180, 83, 9, .10);
+    --accent: #0369a1;
+
+    --text-main: #2c2416;
+    --text-muted: #6b6049;
+    --text-inverse: #fffdf8;
+
+    --bg: #f6efe1;
+    --bg-gradient: linear-gradient(160deg, #fbf6ea 0%, #f3e8d3 55%, #efe2c9 100%);
+    --card-bg: rgba(255, 252, 244, .88);
+    --card-border: rgba(146, 118, 78, .22);
+    --card-shadow: 0 4px 14px rgba(93, 71, 40, .08);
+    --card-shadow-hover: 0 14px 30px rgba(93, 71, 40, .16);
+    --modal-bg: rgba(255, 252, 245, .96);
+
+    --radius-card: 16px;
+    --blur-card: 10px;
+}
+
+/* 纸感：一层极淡的纹理噪点，纯 CSS 生成，不额外吃图片 */
+body.paper-texture::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .5;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(146, 118, 78, .07) 0 1px, transparent 1px),
+        radial-gradient(circle at 70% 65%, rgba(146, 118, 78, .06) 0 1px, transparent 1px);
+    background-size: 26px 26px, 34px 34px;
+}

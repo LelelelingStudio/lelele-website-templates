@@ -1,0 +1,94 @@
+[
+  {
+    "id": "1",
+    "name_zh": "为什么天空是蓝色的",
+    "name_en": "Why the sky is blue",
+    "icon": "🌤️",
+    "category_zh": "科普",
+    "category_en": "Science",
+    "tags": [
+      "science"
+    ],
+    "date": "2026-11-20",
+    "featured": true,
+    "summary_zh": "瑞利散射",
+    "summary_en": "Rayleigh scattering"
+  },
+  {
+    "id": "2",
+    "name_zh": "一分钟看懂光合作用",
+    "name_en": "Photosynthesis in a minute",
+    "icon": "🌿",
+    "category_zh": "短视频",
+    "category_en": "Shorts",
+    "tags": [
+      "shorts",
+      "science"
+    ],
+    "date": "2026-11-18",
+    "featured": true,
+    "summary_zh": "",
+    "summary_en": ""
+  },
+  {
+    "id": "3",
+    "name_zh": "深海为什么这么黑",
+    "name_en": "Why the deep sea is dark",
+    "icon": "🌊",
+    "category_zh": "科普",
+    "category_en": "Science",
+    "tags": [
+      "science"
+    ],
+    "date": "2026-11-12",
+    "featured": false,
+    "summary_zh": "",
+    "summary_en": ""
+  },
+  {
+    "id": "4",
+    "name_zh": "手机屏幕是怎么发光的",
+    "name_en": "How phone screens glow",
+    "icon": "📱",
+    "category_zh": "科普",
+    "category_en": "Science",
+    "tags": [
+      "science"
+    ],
+    "date": "2026-11-08",
+    "featured": true,
+    "summary_zh": "",
+    "summary_en": ""
+  },
+  {
+    "id": "5",
+    "name_zh": "三秒看懂彩虹",
+    "name_en": "Rainbows in three seconds",
+    "icon": "🌈",
+    "category_zh": "短视频",
+    "category_en": "Shorts",
+    "tags": [
+      "shorts"
+    ],
+    "date": "2026-11-02",
+    "featured": false,
+    "summary_zh": "",
+    "summary_en": ""
+  },
+  {
+    "id": "6",
+    "name_zh": "冬天呼出的白气是什么",
+    "name_en": "What is the mist of your breath",
+    "icon": "❄️",
+    "category_zh": "短视频",
+    "category_en": "Shorts",
+    "tags": [
+      "shorts",
+      "science"
+    ],
+    "date": "2026-10-28",
+    "featured": false,
+    "summary_zh": "",
+    "summary_en": ""
+  }
+]

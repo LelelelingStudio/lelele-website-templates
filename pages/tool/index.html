@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh" data-title-zh="{{SITE_NAME_ZH}} · 工具" data-title-en="{{SITE_NAME_EN}} · Tool">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{SITE_NAME_ZH}} 在线工具">
+<title>{{SITE_NAME_ZH}} · 工具</title>
+<script src="../core/theme-init.js"></script>
+<link rel="stylesheet" href="../core/tokens.css">
+<link rel="stylesheet" href="../themes/sky.css">
+<link rel="stylesheet" href="../core/base.css">
+<link rel="stylesheet" href="../core/nav.css">
+<style>
+/* ---------- 工具型：左输入 / 中结果 / 右说明 ---------- */
+.tool { display: grid; grid-template-columns: 320px minmax(0, 1fr) 280px; gap: 22px; align-items: start; margin-top: 22px; }
+.panel h3 { font-size: .92rem; margin-bottom: 12px; }
+.panel .stack { display: flex; flex-direction: column; gap: 10px; }
+textarea.input { min-height: 180px; border-radius: 14px; resize: vertical; line-height: 1.7; }
+.stat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.stat b { display: block; font-size: 1.35rem; }
+.stat span { font-size: .74rem; color: var(--text-muted); }
+.hint { font-size: .8rem; color: var(--text-muted); line-height: 1.8; }
+@media (max-width: 980px) { .tool { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="wrap">
+    <div class="top-bar-row">
+      <a class="brand" href="index.html">
+        <span class="brand__logo" style="display:flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;font-weight:800;font-size:1.1rem">了</span>
+        <span class="brand__text">
+          <span class="brand__name"><span class="zh-inline">{{SITE_NAME_ZH}}</span><span class="en-inline">{{SITE_NAME_EN}}</span></span>
+          <span class="brand__sub"><span class="zh-inline">{{SITE_SUB_ZH}}</span><span class="en-inline">{{SITE_SUB_EN}}</span></span>
+        </span>
+      </a>
+      <span class="spacer"></span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang-btn="zh" type="button">中文</button>
+        <button class="lang-btn" data-lang-btn="en" type="button">English</button>
+      </div>
+      <div class="nav-actions">
+        <a class="pill" href="docs.html"><span class="zh-inline">📖 文档</span><span class="en-inline">📖 Docs</span></a>
+        <a class="pill" href="about.html"><span class="zh-inline">ℹ️ 关于</span><span class="en-inline">ℹ️ About</span></a>
+        <a class="pill" href="submit.html"><span class="zh-inline">✉️ 投稿</span><span class="en-inline">✉️ Submit</span></a>
+      </div>
+    </div>
+    <div class="top-bar-row">
+      <div class="cat-row" id="catRow"></div>
+    </div>
+    <div class="top-bar-row">
+      <label class="search" style="flex:1 1 260px;max-width:none">
+        <input class="input" id="lgSearch" type="search" placeholder="搜索标题 / 标签…">
+      </label>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="tool">
+  <section class="card panel"><div class="card__body">
+    <h3><span class="zh-inline">输入</span><span class="en-inline">Input</span></h3>
+    <div class="stack">
+      <textarea class="input" id="src" placeholder="粘贴一段文字…"></textarea>
+      <button class="btn" id="run" type="button"><span class="zh-inline">统计</span><span class="en-inline">Analyze</span></button>
+      <button class="btn btn--ghost" id="clear" type="button"><span class="zh-inline">清空</span><span class="en-inline">Clear</span></button>
+    </div>
+  </div></section>
+
+  <section class="card panel"><div class="card__body">
+    <h3><span class="zh-inline">结果</span><span class="en-inline">Result</span></h3>
+    <div class="stat">
+      <div><b id="chars">0</b><span><span class="zh-inline">字符</span><span class="en-inline">Characters</span></span></div>
+      <div><b id="words">0</b><span><span class="zh-inline">词</span><span class="en-inline">Words</span></span></div>
+      <div><b id="lines">0</b><span><span class="zh-inline">行</span><span class="en-inline">Lines</span></span></div>
+      <div><b id="cjk">0</b><span><span class="zh-inline">汉字</span><span class="en-inline">CJK chars</span></span></div>
+    </div>
+  </div></section>
+
+  <aside class="card panel"><div class="card__body">
+    <h3><span class="zh-inline">说明</span><span class="en-inline">Notes</span></h3>
+    <p class="hint"><span class="zh-inline">这是一个纯前端示例工具：不发任何请求，所有计算在本地完成。换成你的业务逻辑时，只改 <code>run()</code> 一个函数。</span><span class="en-inline">A pure front-end demo: no network requests, all local. Replace <code>run()</code> with your own logic.</span></p>
+  </div></aside>
+</div>
+<script src="../core/config.js"></script>
+<script src="../core/i18n.js"></script>
+<script src="../core/nav.js"></script>
+<script src="../core/footer.js"></script>
+<script src="../core/data.js"></script>
+<script>
+
+(function () {
+  var src = document.getElementById('src');
+  function run() {
+    var v = src.value || '';
+    document.getElementById('chars').textContent = v.replace(/\n/g, '').length;
+    document.getElementById('lines').textContent = v ? v.split('\n').length : 0;
+    document.getElementById('cjk').textContent = (v.match(/[\u4e00-\u9fff]/g) || []).length;
+    document.getElementById('words').textContent = (v.trim().match(/[A-Za-z0-9_]+/g) || []).length;
+  }
+  document.getElementById('run').addEventListener('click', run);
+  document.getElementById('clear').addEventListener('click', function () { src.value = ''; run(); });
+  src.addEventListener('input', run);
+  run();
+})();
+
+</script>
+</body>
+</html>

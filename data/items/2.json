@@ -1,0 +1,20 @@
+{
+  "id": "2",
+  "name_zh": "一分钟看懂光合作用",
+  "name_en": "Photosynthesis in a minute",
+  "icon": "🌿",
+  "category_zh": "短视频",
+  "category_en": "Shorts",
+  "tags": [
+    "shorts",
+    "science"
+  ],
+  "date": "2026-11-18",
+  "featured": true,
+  "summary_zh": "",
+  "summary_en": "",
+  "description_zh": "植物把光能变成化学能：叶绿素吸收光子，把水分解出氧，把二氧化碳固定成糖。\n一句话：光 + 水 + 二氧化碳 → 糖 + 氧气。",
+  "description_en": "Plants turn light into chemical energy: chlorophyll absorbs photons, splits water to release oxygen, and fixes CO2 into sugar.",
+  "duration": "0:45",
+  "link": "https://www.youtube.com/@LeleleScience"
+}

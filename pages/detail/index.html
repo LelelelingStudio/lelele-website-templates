@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh" data-title-zh="{{SITE_NAME_ZH}} · 详情" data-title-en="{{SITE_NAME_EN}} · Detail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{SITE_NAME_ZH}} 内容详情">
+<title>{{SITE_NAME_ZH}} · 详情</title>
+<script src="../core/theme-init.js"></script>
+<link rel="stylesheet" href="../core/tokens.css">
+<link rel="stylesheet" href="../themes/sky.css">
+<link rel="stylesheet" href="../core/base.css">
+<link rel="stylesheet" href="../core/nav.css">
+<style>
+/* ---------- 详情页 ---------- */
+.detail-hero { border-radius: 20px; overflow: hidden; aspect-ratio: 21 / 9; background: linear-gradient(135deg, var(--primary), #0b1020); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #fff; }
+.detail-title { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 850; margin: 22px 0 8px; }
+.detail-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: .8rem; color: var(--text-muted); }
+.detail-body { margin: 24px 0; font-size: .95rem; line-height: 1.9; color: var(--text-main); }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 26px; align-items: start; }
+.side { position: sticky; top: 90px; }
+.side .card__body { display: flex; flex-direction: column; gap: 10px; }
+.kv { display: flex; justify-content: space-between; font-size: .82rem; }
+.kv span:last-child { color: var(--text-muted); }
+.back { display: inline-flex; gap: 6px; margin-top: 8px; font-size: .84rem; color: var(--primary); }
+@media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } .side { position: static; } .detail-hero { aspect-ratio: 16 / 9; } }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="wrap">
+    <div class="top-bar-row">
+      <a class="brand" href="index.html">
+        <span class="brand__logo" style="display:flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;font-weight:800;font-size:1.1rem">了</span>
+        <span class="brand__text">
+          <span class="brand__name"><span class="zh-inline">{{SITE_NAME_ZH}}</span><span class="en-inline">{{SITE_NAME_EN}}</span></span>
+          <span class="brand__sub"><span class="zh-inline">{{SITE_SUB_ZH}}</span><span class="en-inline">{{SITE_SUB_EN}}</span></span>
+        </span>
+      </a>
+      <span class="spacer"></span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang-btn="zh" type="button">中文</button>
+        <button class="lang-btn" data-lang-btn="en" type="button">English</button>
+      </div>
+      <div class="nav-actions">
+        <a class="pill" href="docs.html"><span class="zh-inline">📖 文档</span><span class="en-inline">📖 Docs</span></a>
+        <a class="pill" href="about.html"><span class="zh-inline">ℹ️ 关于</span><span class="en-inline">ℹ️ About</span></a>
+        <a class="pill" href="submit.html"><span class="zh-inline">✉️ 投稿</span><span class="en-inline">✉️ Submit</span></a>
+      </div>
+    </div>
+    <div class="top-bar-row">
+      <div class="cat-row" id="catRow"></div>
+    </div>
+    <div class="top-bar-row">
+      <label class="search" style="flex:1 1 260px;max-width:none">
+        <input class="input" id="lgSearch" type="search" placeholder="搜索标题 / 标签…">
+      </label>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div id="page">
+  <div class="card skeleton" style="height:300px;margin-top:14px"></div>
+</div>
+<script src="../core/config.js"></script>
+<script src="../core/i18n.js"></script>
+<script src="../core/nav.js"></script>
+<script src="../core/footer.js"></script>
+<script src="../core/data.js"></script>
+<script>
+
+(function () {
+  var root = document.getElementById('page');
+  var p = new URLSearchParams(location.search);
+  var id = (p.get('id') || '').trim();
+
+  function fail(msgZh, msgEn) {
+    root.innerHTML = '<div class="empty" style="margin-top:40px"><div style="font-size:1.4rem;margin-bottom:8px">🔍</div>' +
+      '<div><span class="zh-inline">' + msgZh + '</span><span class="en-inline">' + msgEn + '</span></div>' +
+      '<div style="margin-top:16px"><a class="btn" href="list.html"><span class="zh-inline">返回列表</span><span class="en-inline">Back to list</span></a></div></div>';
+  }
+
+  if (!id) { fail('缺少 id 参数', 'Missing id parameter'); return; }
+
+  window.LG.data.detail(id).then(function (d) {
+    var en = window.LG.lang === 'en';
+    var name = en ? (d.name_en || d.name_zh) : (d.name_zh || d.name_en);
+    var cat = en ? (d.category_en || '') : (d.category_zh || '');
+    var desc = en ? (d.description_en || d.description_zh) : (d.description_zh || d.description_en);
+
+    document.title = name + ' · ' + (window.LG_SITE ? (en ? window.LG_SITE.nameEn : window.LG_SITE.nameZh) : '');
+
+    root.innerHTML =
+      '<div class="detail-hero">' + (d.icon || '🎬') + '</div>' +
+      '<h1 class="detail-title">' + name + '</h1>' +
+      '<div class="detail-meta">' +
+        '<span class="chip">' + cat + '</span>' +
+        '<span>' + (d.date || '') + '</span>' +
+        (d.duration ? '<span>· ' + d.duration + '</span>' : '') +
+      '</div>' +
+      '<div class="detail-grid" style="margin-top:22px">' +
+        '<article class="detail-body">' + (desc || '') + '</article>' +
+        '<aside class="side"><div class="card"><div class="card__body">' +
+          '<div class="kv"><span><span class="zh-inline">分类</span><span class="en-inline">Category</span></span><span>' + cat + '</span></div>' +
+          '<div class="kv"><span><span class="zh-inline">发布日期</span><span class="en-inline">Published</span></span><span>' + (d.date || '—') + '</span></div>' +
+          '<div class="kv"><span><span class="zh-inline">时长</span><span class="en-inline">Duration</span></span><span>' + (d.duration || '—') + '</span></div>' +
+          '<a class="btn" href="' + (d.link || '#') + '" target="_blank" rel="noopener"><span class="zh-inline">▶ 打开原片</span><span class="en-inline">▶ Open video</span></a>' +
+          '<a class="back" href="list.html">← <span class="zh-inline">返回列表</span><span class="en-inline">Back to list</span></a>' +
+        '</div></div></aside>' +
+      '</div>';
+
+    window.__detail = d;
+  }).catch(function () {
+    fail('没找到这条内容（id=' + id + '）', 'No content found for id=' + id);
+  });
+})();
+
+</script>
+</body>
+</html>

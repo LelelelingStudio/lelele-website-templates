@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh" data-title-zh="{{SITE_NAME_ZH}} · 阅读" data-title-en="{{SITE_NAME_EN}} · Reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{SITE_NAME_ZH}} 在线阅读">
+<title>{{SITE_NAME_ZH}} · 阅读</title>
+<script src="../core/theme-init.js"></script>
+<link rel="stylesheet" href="../core/tokens.css">
+<link rel="stylesheet" href="../themes/sky.css">
+<link rel="stylesheet" href="../core/base.css">
+<link rel="stylesheet" href="../core/nav.css">
+<style>
+/* ---------- 阅读器：目录 + 正文 ---------- */
+.reader { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 30px; align-items: start; margin-top: 18px; }
+.toc { position: sticky; top: 90px; }
+.toc h3 { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+.toc a { display: block; padding: 7px 10px; border-radius: 10px; font-size: .84rem; color: var(--text-muted); }
+.toc a:hover, .toc a.is-on { background: var(--primary-soft); color: var(--primary); }
+.article h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 850; margin-bottom: 8px; }
+.article .meta { font-size: .78rem; color: var(--text-muted); margin-bottom: 22px; }
+.article h2 { font-size: 1.12rem; margin: 28px 0 10px; }
+.article p { margin: 0 0 14px; line-height: 1.95; font-size: .95rem; }
+.article blockquote { margin: 18px 0; padding: 12px 16px; border-left: 3px solid var(--primary); background: var(--primary-soft); border-radius: 0 12px 12px 0; }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 34px; }
+@media (max-width: 900px) { .reader { grid-template-columns: 1fr; } .toc { position: static; } }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="wrap">
+    <div class="top-bar-row">
+      <a class="brand" href="index.html">
+        <span class="brand__logo" style="display:flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;font-weight:800;font-size:1.1rem">了</span>
+        <span class="brand__text">
+          <span class="brand__name"><span class="zh-inline">{{SITE_NAME_ZH}}</span><span class="en-inline">{{SITE_NAME_EN}}</span></span>
+          <span class="brand__sub"><span class="zh-inline">{{SITE_SUB_ZH}}</span><span class="en-inline">{{SITE_SUB_EN}}</span></span>
+        </span>
+      </a>
+      <span class="spacer"></span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang-btn="zh" type="button">中文</button>
+        <button class="lang-btn" data-lang-btn="en" type="button">English</button>
+      </div>
+      <div class="nav-actions">
+        <a class="pill" href="docs.html"><span class="zh-inline">📖 文档</span><span class="en-inline">📖 Docs</span></a>
+        <a class="pill" href="about.html"><span class="zh-inline">ℹ️ 关于</span><span class="en-inline">ℹ️ About</span></a>
+        <a class="pill" href="submit.html"><span class="zh-inline">✉️ 投稿</span><span class="en-inline">✉️ Submit</span></a>
+      </div>
+    </div>
+    <div class="top-bar-row">
+      <div class="cat-row" id="catRow"></div>
+    </div>
+    <div class="top-bar-row">
+      <label class="search" style="flex:1 1 260px;max-width:none">
+        <input class="input" id="lgSearch" type="search" placeholder="搜索标题 / 标签…">
+      </label>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="reader">
+  <nav class="toc" id="toc"><div class="skeleton" style="height:120px"></div></nav>
+  <article class="article" id="article"><div class="skeleton" style="height:300px"></div></article>
+</div>
+<script src="../core/config.js"></script>
+<script src="../core/i18n.js"></script>
+<script src="../core/nav.js"></script>
+<script src="../core/footer.js"></script>
+<script src="../core/data.js"></script>
+<script>
+
+(function () {
+  var p = new URLSearchParams(location.search);
+  var id = (p.get('id') || '1').trim();
+  var toc = document.getElementById('toc');
+  var art = document.getElementById('article');
+
+  window.LG.data.detail('doc-' + id).then(function (d) { render(d); }).catch(function () {
+    art.innerHTML = '<div class="empty"><div style="font-size:1.3rem">📄</div><div><span class="zh-inline">没有找到这份文档。</span><span class="en-inline">Document not found.</span></div></div>';
+  });
+
+  function render(d) {
+    var en = window.LG.lang === 'en';
+    var title = en ? (d.name_en || d.name_zh) : (d.name_zh || d.name_en);
+    document.title = title;
+    var sections = d.sections || [];
+    toc.innerHTML = '<h3><span class="zh-inline">目录</span><span class="en-inline">Contents</span></h3>' +
+      sections.map(function (s, i) {
+        return '<a href="#s' + i + '">' + (en ? (s.title_en || s.title_zh) : s.title_zh) + '</a>';
+      }).join('');
+
+    art.innerHTML =
+      '<h1>' + title + '</h1>' +
+      '<div class="meta">' + (d.date || '') + (d.author ? ' · ' + d.author : '') + '</div>' +
+      sections.map(function (s, i) {
+        return '<h2 id="s' + i + '">' + (en ? (s.title_en || s.title_zh) : s.title_zh) + '</h2>' +
+          (en ? (s.body_en || s.body_zh) : s.body_zh).split('\n').map(function (t) {
+            return '<p>' + t + '</p>';
+          }).join('');
+      }).join('') +
+      '<div class="pager">' +
+        '<a class="btn btn--ghost" href="list.html">← <span class="zh-inline">返回列表</span><span class="en-inline">Back</span></a>' +
+        '<a class="btn" href="detail.html?id=' + encodeURIComponent(id) + '"><span class="zh-inline">看相关视频</span><span class="en-inline">Related videos</span></a>' +
+      '</div>';
+  }
+  window.addEventListener('langChanged', function () {
+    window.LG.data.clear();
+    window.LG.data.detail('doc-' + id).then(render);
+  });
+})();
+
+</script>
+</body>
+</html>

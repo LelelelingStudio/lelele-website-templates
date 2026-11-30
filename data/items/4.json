@@ -1,0 +1,19 @@
+{
+  "id": "4",
+  "name_zh": "手机屏幕是怎么发光的",
+  "name_en": "How phone screens glow",
+  "icon": "📱",
+  "category_zh": "科普",
+  "category_en": "Science",
+  "tags": [
+    "science"
+  ],
+  "date": "2026-11-08",
+  "featured": true,
+  "summary_zh": "",
+  "summary_en": "",
+  "description_zh": "LCD 靠背光板发光，OLED 每个像素自己发光；颜色由红绿蓝三种子像素按亮度混合出来。",
+  "description_en": "LCDs light up via a backlight, OLEDs emit per pixel; colours come from mixing red, green and blue subpixels.",
+  "duration": "12:30",
+  "link": "https://www.youtube.com/@LeleleScience"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "doc-1",
+  "name_zh": "频道制作说明",
+  "name_en": "How we make videos",
+  "date": "2026-11-25",
+  "author": "了了了岭工作室",
+  "sections": [
+    {
+      "title_zh": "选题",
+      "title_en": "Topics",
+      "body_zh": "每周从读者提问里挑三个问题，优先选“看着简单但说不清”的。\n选题会先写成 200 字的口语稿，自己能讲顺才立项。",
+      "body_en": "We pick three reader questions each week, preferring simple-looking but hard-to-explain ones. A topic only starts if a 200-word spoken draft flows."
+    },
+    {
+      "title_zh": "脚本与分镜",
+      "title_en": "Script and boards",
+      "body_zh": "脚本按“钩子—解释—例子—收尾”四段写，每段不超过 40 秒。\n分镜只画关键帧，避免过度设计。",
+      "body_en": "Scripts follow hook → explain → example → close, each under 40 seconds. Storyboards keep only key frames."
+    },
+    {
+      "title_zh": "录制与剪辑",
+      "title_en": "Recording and editing",
+      "body_zh": "旁白单独录，剪辑时先锁旁白再铺画面。\n字幕逐句校对，专有名词统一写法。",
+      "body_en": "Voice-over is recorded separately; edit locks VO first, then visuals. Subtitles are proofread line by line."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "3",
+  "name_zh": "深海为什么这么黑",
+  "name_en": "Why the deep sea is dark",
+  "icon": "🌊",
+  "category_zh": "科普",
+  "category_en": "Science",
+  "tags": [
+    "science"
+  ],
+  "date": "2026-11-12",
+  "featured": false,
+  "summary_zh": "",
+  "summary_en": "",
+  "description_zh": "海水会吸收红光，越深红光越少，最后只剩蓝光能传到深处，所以深海看起来几乎全黑。",
+  "description_en": "Seawater absorbs red light; the deeper you go, the less red remains, until only blue travels far — so the deep sea looks almost black.",
+  "duration": "12:30",
+  "link": "https://www.youtube.com/@LeleleScience"
+}
