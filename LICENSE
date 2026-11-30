@@ -1,0 +1,108 @@
+REFERENCE-ONLY LICENSE (Source Available — NOT an Open Source License)
+仅阅览许可（源码可见，非开源）
+
+Copyright (c) 2026 了了了岭工作室 / Leleleling Studio
+All Rights Reserved.
+
+------------------------------------------------------------------------
+1. GRANT — VIEWING ONLY / 授权范围：仅限线上阅览
+------------------------------------------------------------------------
+The copyright holder grants you one single, revocable, non-transferable
+right: to view this source code online (and to read it in a browser or on
+the GitHub web pages) for personal, non-commercial study and reference.
+
+权利人仅授予您一项可撤回、不可转让的权利：在线浏览本项目源码，用于个人、
+非商业性的学习与参考。
+
+No other rights are granted. This license is NOT an open source license and
+does not comply with the Open Source Definition. GitHub will not detect a
+license badge for it, and that is intentional.
+
+除此之外不授予任何权利。本许可不是开源许可，不符合开源定义；GitHub 不会
+为其显示许可证徽章，这是有意为之。
+
+------------------------------------------------------------------------
+2. PROHIBITED — EVERYTHING ELSE / 禁止事项
+------------------------------------------------------------------------
+Without separate prior written authorization from the copyright holder,
+you may NOT, in whole or in part:
+
+  a) download, clone, mirror, archive, or otherwise obtain a copy of this
+     source code or any part of it;
+  b) copy, reproduce, quote beyond short fair-reference, extract, or
+     transcribe the code (including via automated tools, scrapers,
+     datasets, indexes, or AI training corpora);
+  c) compile, build, run, execute, or deploy the software, or any
+     derivative of it;
+  d) modify, adapt, translate, refactor, merge, or create derivative
+     works based on it;
+  e) redistribute, sublicense, publish, sell, rent, lease, host, or
+     otherwise make it available to any third party;
+  f) use it for any commercial purpose, any non-commercial purpose, any
+     product, any client project, any internal tool, or any service;
+  g) use it to train, fine-tune, or evaluate machine learning models;
+  h) remove or alter this license, copyright notices, or attribution.
+
+未经权利人另行书面授权，您不得（全部或部分）：
+
+  a) 下载、克隆、镜像、归档或以任何方式取得源码副本；
+  b) 复制、转录、抽取代码（含爬虫、索引、数据集、AI 训练语料等自动化方式）；
+  c) 编译、构建、运行、执行或部署本软件及其衍生品；
+  d) 修改、改编、翻译、重构、合并或创作衍生作品；
+  e) 再分发、再许可、发布、出售、出租、出借、托管或以任何方式提供给第三方；
+  f) 用于任何商业或非商业用途、任何产品、任何客户项目、任何内部工具或服务；
+  g) 用于训练、微调或评测机器学习模型；
+  h) 删除或修改本许可、版权声明或署名信息。
+
+------------------------------------------------------------------------
+3. AUTHORIZATION / 授权申请
+------------------------------------------------------------------------
+Any use of this software — including internal, personal, educational or
+non-commercial use — requires separate, prior, written commercial
+authorization from the copyright holder. Authorization is granted per
+project, per scope, and per term, and may be revoked.
+
+任何使用行为——包括内部使用、个人使用、教学用途及非商业用途——均须事先
+取得权利人的单独书面授权（按项目、范围、期限授予，可撤回）。授权咨询：
+了了了岭工作室 / Leleleling Studio。
+
+------------------------------------------------------------------------
+4. NO TRADE SECRETS, NO CONTRIBUTIONS / 无授权贡献
+------------------------------------------------------------------------
+No contribution, pull request, patch, issue content or suggestion will be
+accepted as a license grant. Submitting any material does not transfer any
+right and does not create any obligation on the copyright holder.
+
+任何贡献、PR、补丁、issue 内容或建议均不构成许可授予，不转移任何权利，
+也不对权利人产生任何义务。
+
+------------------------------------------------------------------------
+5. TERMINATION / 终止
+------------------------------------------------------------------------
+Any breach of this license terminates the viewing right immediately and
+automatically, without notice. On termination you must stop viewing and
+destroy any copy you may hold (holding a copy is already prohibited).
+
+任何违反本许可的行为将立即、自动终止阅览权，无需另行通知；终止后须停止
+阅览并销毁任何副本（持有副本本身即被禁止）。
+
+------------------------------------------------------------------------
+6. NO WARRANTY, NO LIABILITY / 免责
+------------------------------------------------------------------------
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND
+NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE VIEWING OF IT.
+
+本软件按「现状」提供，不附带任何明示或默示担保，包括但不限于适销性、
+特定用途适用性、所有权及不侵权担保。权利人不对因本软件或阅览行为引起的
+任何索赔、损害或其他责任承担责任。
+
+------------------------------------------------------------------------
+7. GOVERNING LAW / 适用法律
+------------------------------------------------------------------------
+This license is governed by the laws of the People's Republic of China.
+本许可适用中华人民共和国法律。
